@@ -1,39 +1,64 @@
 // Placeholder data, to be replaced with a real API.
-export type Activity = {
+export type Location = {
+  name: string
+  address: string
+  lat: number
+  lon: number
+}
+
+/** A place marked on the map, but not added to the plan yet. */
+export type Draft = Location & {
+  /** Clicked on the map by the user, who also gives it a name. */
+  isCustom: boolean
+}
+
+/** The part of an activity that the user can edit. */
+export type ActivityInfo = {
   time: string
   name: string
-  details: string
-  /** Position on the placeholder map, in SVG units. */
-  x: number
-  y: number
+  /** Typed by the user; the name of the location is shown instead when there is one. */
+  place?: string
+  duration: string
+}
+
+export type Activity = ActivityInfo & {
+  /** Unique within a day. */
+  id: number
+  location?: Location
 }
 
 export type Day = {
-  date: number
-  title: string
+  /** ISO date, YYYY-MM-DD. */
+  date: string
+  /** One of cities, or empty when not chosen yet. */
+  city: string
   activities: Activity[]
-  /** SVG points of the walking route. */
-  route: string
-  summary: string
 }
 
-const emptyDay = { activities: [], route: '', summary: 'No route yet' }
+export const cities = [
+  'Amsterdam, Netherlands',
+  'Athens, Greece',
+  'Barcelona, Spain',
+  'Berlin, Germany',
+  'Kraków, Poland',
+  'Lisbon, Portugal',
+  'Paris, France',
+  'Prague, Czechia',
+  'Rome, Italy',
+  'Vienna, Austria',
+]
+
+const emptyDay = { city: '', activities: [] }
 
 export const days: Day[] = [
-  {
-    date: 12,
-    title: 'Exploring Rome',
-    activities: [
-      { time: '09:00', name: 'Colosseum', details: 'Sightseeing · 2h', x: 270, y: 364 },
-      { time: '12:00', name: 'Lunch in Monti', details: 'Restaurant · 1h', x: 237, y: 283 },
-      { time: '14:00', name: 'Trevi Fountain', details: 'Sightseeing · 45 min', x: 173, y: 117 },
-      { time: '16:00', name: 'Pantheon', details: 'Sightseeing · 1h', x: 129, y: 165 },
-    ],
-    route: '270,364 237,283 271,231 173,117 129,165',
-    summary: 'Walking · 4.2 km · 58 min',
-  },
-  { date: 13, title: 'Nothing planned', ...emptyDay },
-  { date: 14, title: 'Nothing planned', ...emptyDay },
-  { date: 15, title: 'Nothing planned', ...emptyDay },
-  { date: 16, title: 'Nothing planned', ...emptyDay },
+  { date: '2027-05-12', city: 'Rome, Italy', activities: [] },
+  { date: '2027-05-13', ...emptyDay },
+  { date: '2027-05-14', ...emptyDay },
+  { date: '2027-05-15', ...emptyDay },
+  { date: '2027-05-16', ...emptyDay },
 ]
+
+/** Dates outside the trip have no data, so they get an empty day. */
+export function getDay(date: string): Day {
+  return days.find((day) => day.date === date) ?? { date, ...emptyDay }
+}

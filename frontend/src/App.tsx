@@ -1,27 +1,29 @@
-import { useState } from 'react'
-import Planner from './components/Planner'
-import Sidebar from './components/Sidebar'
-import TripMap from './components/TripMap'
-import { days } from './data'
+import { lazy } from 'react'
+import { Navigate, Route, Routes } from 'react-router'
+import DashboardLayout from './components/DashboardLayout'
+
+const ItineraryPage = lazy(() => import('./pages/ItineraryPage'))
+const ExplorePage = lazy(() => import('./pages/ExplorePage'))
+const BudgetPage = lazy(() => import('./pages/BudgetPage'))
+const ReservationsPage = lazy(() => import('./pages/ReservationsPage'))
+const PackingListPage = lazy(() => import('./pages/PackingListPage'))
+const SettingsPage = lazy(() => import('./pages/SettingsPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 function App() {
-  const [selectedDay, setSelectedDay] = useState(0)
-
   return (
-    <div className="app">
-      <header className="header">
-        <span className="logo">TripStudio</span>
-        <span className="breadcrumb">My trips / Italy 2027</span>
-        <button type="button" className="share">
-          Share trip
-        </button>
-      </header>
-      <Sidebar />
-      <main className="content">
-        <Planner days={days} selected={selectedDay} onSelect={setSelectedDay} />
-        <TripMap day={days[selectedDay]} />
-      </main>
-    </div>
+    <Routes>
+      <Route element={<DashboardLayout />}>
+        <Route index element={<Navigate to="/itinerary" replace />} />
+        <Route path="itinerary" element={<ItineraryPage />} />
+        <Route path="explore" element={<ExplorePage />} />
+        <Route path="budget" element={<BudgetPage />} />
+        <Route path="reservations" element={<ReservationsPage />} />
+        <Route path="packing-list" element={<PackingListPage />} />
+        <Route path="settings" element={<SettingsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
 
