@@ -9,15 +9,10 @@ function toLocation({ name, address, lat, lon }: Draft): Location {
 
 function ItineraryPage() {
   const [selectedDate, setSelectedDate] = useState(days[0].date)
-  // Activities of the days changed by the user, by date
   const [changedDays, setChangedDays] = useState<Record<string, Activity[]>>({})
-  // Id of the edited activity, or 'new' when adding one
   const [openForm, setOpenForm] = useState<number | 'new' | null>(null)
-  // Activity highlighted in the plan and shown on the map
   const [selected, setSelected] = useState<{ id: number } | null>(null)
-  // Place marked on the map, but not added to the plan yet
   const [draft, setDraft] = useState<Draft | null>(null)
-  // Whether the new activity form was opened to add the draft
   const [isPinningNew, setIsPinningNew] = useState(false)
   const savedDay = getDay(selectedDate)
   const day = { ...savedDay, activities: changedDays[selectedDate] ?? savedDay.activities }

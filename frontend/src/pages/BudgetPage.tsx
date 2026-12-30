@@ -1,10 +1,7 @@
+import SimplePage from '../components/SimplePage'
+
 function BudgetPage() {
-  return (
-    <section className="page">
-      <h1>Budget</h1>
-      <p className="muted">Coming soon</p>
-    </section>
-  )
+  return <SimplePage title="Budget" text="Coming soon" />
 }
 
 export default BudgetPage

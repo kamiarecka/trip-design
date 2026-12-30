@@ -1,4 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
 import { LngLatBounds, Map as MapLibreMap, Marker, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -9,20 +11,17 @@ import PlaceSearch from './PlaceSearch'
 
 setWorkerUrl(workerUrl)
 
-// MapLibre takes coordinates as [lon, lat]
 const POLAND: [[number, number], [number, number]] = [
   [14.1, 49.0],
   [24.2, 54.9],
 ]
 const PLACE_ZOOM = 15
-// Moves the place up, so the card does not cover it
 const PLACE_OFFSET: [number, number] = [0, -60]
 
 type Props = {
   date: string
   activities: Activity[]
   draft: Draft | null
-  /** A new object on every selection, so selecting again brings the map back to the place. */
   selected: { id: number } | null
   onDraftChange: (draft: Draft | null) => void
   onSelect: (id: number | null) => void
@@ -31,7 +30,6 @@ type Props = {
   onUnpin: (id: number) => void
 }
 
-/** Makes a marker work like a button, without passing clicks on to the map. */
 function setUpMarker(marker: Marker, label: string, onClick?: () => void) {
   const element = marker.getElement()
   element.setAttribute('aria-label', label)
@@ -70,7 +68,6 @@ function TripMap({
   }
 
   const pickPoint = useEffectEvent((lon: number, lat: number) => {
-    // Clicking again moves the user's own point and keeps its name
     const name = draft?.isCustom ? draft.name : ''
     onDraftChange({ name, address: '', lon, lat, isCustom: true })
   })
@@ -95,7 +92,6 @@ function TripMap({
         },
       })
     } catch (error) {
-      // For example WebGL is turned off; the planner should still work
       console.error(error)
       queueMicrotask(() => setIsBroken(true))
       return
@@ -113,7 +109,6 @@ function TripMap({
     if (!map) return
     const markers = activities.flatMap(({ id, name, location }, index) => {
       if (!location) return []
-      // Same number as in the planner
       const number = String(index + 1)
       const element = document.createElement('div')
       element.className = 'map-marker'
@@ -130,7 +125,7 @@ function TripMap({
   useEffect(() => {
     const map = mapRef.current
     if (!map || draftLon === undefined || draftLat === undefined) return
-    const marker = new Marker({ color: 'var(--draft)', draggable: true })
+    const marker = new Marker({ color: 'var(--mui-palette-warning-main)', draggable: true })
     setUpMarker(marker, 'New place, drag to move')
     marker.on('dragend', () => {
       const { lng, lat } = marker.getLngLat()
@@ -166,9 +161,23 @@ function TripMap({
   }
 
   return (
-    <section className="map" aria-label="Map">
-      <div className="map-canvas" ref={containerRef} />
-      {isBroken && <p className="map-error">The map could not be loaded.</p>}
+    <Box
+      component="section"
+      aria-label="Map"
+      sx={{
+        position: 'relative',
+        minHeight: 476,
+        overflow: 'hidden',
+        bgcolor: '#e6e9df',
+        borderRadius: 1.5,
+      }}
+    >
+      <Box ref={containerRef} sx={{ '&&': { position: 'absolute', inset: 0 } }} />
+      {isBroken && (
+        <Typography sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>
+          The map could not be loaded.
+        </Typography>
+      )}
       <PlaceSearch
         getCenter={getCenter}
         onSelect={({ name, address, lat, lon }) => {
@@ -177,7 +186,6 @@ function TripMap({
         }}
       />
       <PlaceCard
-        // Starts over for each kind of place
         key={draft ? `draft ${date}` : selected?.id}
         activities={activities}
         draft={draft}
@@ -188,7 +196,7 @@ function TripMap({
         onUnpin={onUnpin}
         onClose={() => (draft ? onDraftChange(null) : onSelect(null))}
       />
-    </section>
+    </Box>
   )
 }
 

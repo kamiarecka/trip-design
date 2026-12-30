@@ -1,12 +1,14 @@
-import { Link } from 'react-router'
+import Link from '@mui/material/Link'
+import { Link as RouterLink } from 'react-router'
+import SimplePage from '../components/SimplePage'
 
 function NotFoundPage() {
   return (
-    <section className="page">
-      <h1>Page not found</h1>
-      <p className="muted">This page does not exist.</p>
-      <Link to="/">Go to the home page</Link>
-    </section>
+    <SimplePage title="Page not found" text="This page does not exist.">
+      <Link component={RouterLink} to="/" color="textPrimary">
+        Go to the home page
+      </Link>
+    </SimplePage>
   )
 }
 

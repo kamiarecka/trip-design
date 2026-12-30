@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Autocomplete from '@mui/material/Autocomplete'
+import ListItem from '@mui/material/ListItem'
+import ListItemText from '@mui/material/ListItemText'
 import TextField from '@mui/material/TextField'
 import { isSearchAvailable, searchPlaces, type SearchResult } from '../geo'
 
@@ -7,7 +9,6 @@ const MIN_LENGTH = 3
 const DEBOUNCE_MS = 300
 
 type Props = {
-  /** Point near which results are preferred. */
   getCenter: () => { lon: number; lat: number }
   onSelect: (result: SearchResult) => void
 }
@@ -55,11 +56,17 @@ function PlaceSearch({ getCenter, onSelect }: Props) {
 
   return (
     <Autocomplete
-      className="place-search"
+      sx={{
+        position: 'absolute',
+        top: 14,
+        left: 14,
+        width: 'min(320px, calc(100% - 28px))',
+        bgcolor: 'background.paper',
+        borderRadius: 1,
+      }}
       size="small"
       forcePopupIcon={false}
       disabled={!isSearchAvailable}
-      // The chosen place lives on the map, so the field keeps only the text
       value={null}
       inputValue={text}
       options={results}
@@ -80,12 +87,9 @@ function PlaceSearch({ getCenter, onSelect }: Props) {
         onSelect(option)
       }}
       renderOption={({ key, ...props }, option) => (
-        <li key={key} {...props}>
-          <div>
-            {option.name}
-            <div className="muted">{option.address}</div>
-          </div>
-        </li>
+        <ListItem key={key} {...props}>
+          <ListItemText primary={option.name} secondary={option.address} />
+        </ListItem>
       )}
       renderInput={(params) => (
         <TextField

@@ -1,10 +1,7 @@
+import SimplePage from '../components/SimplePage'
+
 function PackingListPage() {
-  return (
-    <section className="page">
-      <h1>Packing list</h1>
-      <p className="muted">Coming soon</p>
-    </section>
-  )
+  return <SimplePage title="Packing list" text="Coming soon" />
 }
 
 export default PackingListPage

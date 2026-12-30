@@ -1,10 +1,12 @@
+import MenuItem from '@mui/material/MenuItem'
+import Stack from '@mui/material/Stack'
 import { FIRST_YEAR, formatDate, LAST_YEAR } from '../dates'
+import PlainSelect from './PlainSelect'
 
 const months = Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, '0'))
-const years = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, index) => FIRST_YEAR + index)
+const years = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, index) => String(FIRST_YEAR + index))
 
 type Props = {
-  /** YYYY-MM */
   month: string
   onChange: (month: string) => void
 }
@@ -13,30 +15,30 @@ function MonthPicker({ month: value, onChange }: Props) {
   const [year, month] = value.split('-')
 
   return (
-    <span className="month-picker">
-      <select
-        aria-label="Month"
+    <Stack direction="row" sx={{ gap: 0.5, ml: -0.5 }}>
+      <PlainSelect
+        label="Month"
         value={month}
-        onChange={(event) => onChange(`${year}-${event.target.value}`)}
+        onChange={(newMonth) => onChange(`${year}-${newMonth}`)}
       >
         {months.map((option) => (
-          <option key={option} value={option}>
+          <MenuItem key={option} value={option}>
             {formatDate(`${year}-${option}-01`, { month: 'long' })}
-          </option>
+          </MenuItem>
         ))}
-      </select>
-      <select
-        aria-label="Year"
+      </PlainSelect>
+      <PlainSelect
+        label="Year"
         value={year}
-        onChange={(event) => onChange(`${event.target.value}-${month}`)}
+        onChange={(newYear) => onChange(`${newYear}-${month}`)}
       >
         {years.map((option) => (
-          <option key={option} value={option}>
+          <MenuItem key={option} value={option}>
             {option}
-          </option>
+          </MenuItem>
         ))}
-      </select>
-    </span>
+      </PlainSelect>
+    </Stack>
   )
 }
 

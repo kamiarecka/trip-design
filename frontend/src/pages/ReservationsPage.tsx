@@ -1,10 +1,7 @@
+import SimplePage from '../components/SimplePage'
+
 function ReservationsPage() {
-  return (
-    <section className="page">
-      <h1>Reservations</h1>
-      <p className="muted">Coming soon</p>
-    </section>
-  )
+  return <SimplePage title="Reservations" text="Coming soon" />
 }
 
 export default ReservationsPage

@@ -1,10 +1,7 @@
+import SimplePage from '../components/SimplePage'
+
 function SettingsPage() {
-  return (
-    <section className="page">
-      <h1>Settings</h1>
-      <p className="muted">Coming soon</p>
-    </section>
-  )
+  return <SimplePage title="Settings" text="Coming soon" />
 }
 
 export default SettingsPage

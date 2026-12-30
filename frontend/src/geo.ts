@@ -1,6 +1,5 @@
 import type { Location } from './data'
 
-/** OpenFreeMap style, works without a key. */
 export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty'
 
 const SEARCH_URL = 'https://api.geoapify.com/v1/geocode/autocomplete'
@@ -10,7 +9,6 @@ export const isSearchAvailable = Boolean(API_KEY)
 
 export type SearchResult = Location & { id: string }
 
-/** The part of a Geoapify result that we use. */
 type GeoapifyResult = {
   place_id: string
   lat: number
@@ -21,7 +19,6 @@ type GeoapifyResult = {
   address_line2?: string
 }
 
-/** Finds places by text, preferring those close to the given point. */
 export async function searchPlaces(
   text: string,
   near: { lon: number; lat: number },
